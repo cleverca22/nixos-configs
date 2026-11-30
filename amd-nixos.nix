@@ -128,6 +128,7 @@ in {
     #zfs.enableUnstable = true;
   };
   environment.systemPackages = with pkgs; [
+    qFlipper
     #audacity
     #diffoscope
     #gnome3.gedit
@@ -551,6 +552,7 @@ in {
     udev = {
       packages = [
         pkgs.ledger-udev-rules
+        pkgs.qFlipper
         pkgs.trezor-udev-rules
         #(import /home/clever/apps/cnlohr/ch32v003fun/minichlink)
       ];
