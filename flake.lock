@@ -621,11 +621,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794237549,
-        "narHash": "sha256-qFyjEdFJ8RbCbPRl5PocJnwwPB3+FQA9lSh9aeqxW2o=",
+        "lastModified": 1796064030,
+        "narHash": "sha256-WwErkuXX7eC+w7Z5msC7MStqJC84Dm24BUhblGrbwWQ=",
         "owner": "cleverca22",
         "repo": "zfs-utils",
-        "rev": "4a506d2c50b0f0ba18923eff3fea6f25c716410b",
+        "rev": "85cbed56c6407adf40b83e624ab7d408cb45e60e",
         "type": "github"
       },
       "original": {
