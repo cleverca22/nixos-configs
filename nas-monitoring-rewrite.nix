@@ -48,6 +48,9 @@ let
     };
     shitzen-nixos = {
     };
+    vulpe = {
+    };
+    fenris = {};
     #pi500e = {
     #};
     "mail.fuckk.lol" = {
@@ -72,7 +75,17 @@ in {
       owner = "prometheus";
     };
   };
-  networking.firewall.allowedTCPPorts = [ 80 8086 ];
+  networking = {
+    firewall.allowedTCPPorts = [
+      80
+      8086
+      3000
+    ];
+    hosts = {
+      "192.168.125.1" = [ "vulpe" ];
+      "192.168.125.2" = [ "fenris" ];
+    };
+  };
   services = {
     influxdb = {
       enable = true;
@@ -89,7 +102,7 @@ in {
           header_name = "X-Email";
           header_property = "email";
           auto_sign_up = true;
-          whitelist = "127.0.0.1, ::1";
+          whitelist = "127.0.0.1, ::1, 10.0.0.15";
         };
         server.domain = webhost;
         server.http_addr = "";
@@ -213,6 +226,11 @@ in {
           static_configs = [
             {
               targets = [ "amd:9586" ];
+              labels.alias = "amd";
+            }
+            {
+              targets = [ "thinkpad:9586" ];
+              labels.alias = "thinkpad";
             }
           ];
         }
@@ -220,7 +238,65 @@ in {
           job_name = "gtnh";
           scrape_interval = "10s";
           metrics_path = "/";
-          static_configs = [ { targets = [ "127.0.0.1:19565" ]; } ];
+          static_configs = [
+            {
+              targets = [
+                "127.0.0.1:19565"
+                "77.163.112.172:25585"
+              ];
+            }
+          ];
+        }
+        {
+          job_name = "datasets";
+          metrics_path = "/metrics";
+          scrape_interval = "30s";
+          static_configs = [
+            {
+              targets = [
+                "amd.localnet:3002"
+              ];
+              labels.alias = "amd";
+            }
+            {
+              targets = [
+                "nas.localnet:3002"
+              ];
+              labels.alias = "nas";
+            }
+          ];
+        }
+        {
+          job_name = "vali";
+          fallback_scrape_protocol = "PrometheusText1.0.0";
+          metrics_path = "/metrics";
+          scrape_interval = "60s";
+          static_configs = [
+            {
+              targets = [
+                "10.192.0.2:9150"
+              ];
+            }
+            {
+              targets = [
+                "10.192.0.2:9940"
+              ];
+              labels.service = "tps-exporter";
+            }
+          ];
+        }
+        {
+          fallback_scrape_protocol = "PrometheusText1.0.0";
+          job_name = "chunk_load";
+          metrics_path = "/metrics";
+          scrape_interval = "10s";
+          static_configs = [
+            {
+              targets = [
+                "127.0.0.1:6969"
+              ];
+            }
+          ];
         }
         {
           job_name = "bind";
@@ -239,6 +315,17 @@ in {
           scrape_interval = "60s";
           metrics_path = "/metrics";
           static_configs = [ { targets = [ "localhost:3000" ]; } ];
+        }
+        {
+          fallback_scrape_protocol = "PrometheusText1.0.0";
+          job_name = "latency-tracker";
+          metrics_path = "/metrics";
+          scrape_interval = "60s";
+          static_configs = [
+            {
+              targets = ["amd:3000"];
+            }
+          ];
         }
         {
           job_name = "rtorrent";
@@ -334,6 +421,14 @@ in {
             {
               targets = [ "router:9633" ];
               labels.alias = "router";
+            }
+            {
+              targets = [ "vulpe:9633" ];
+              labels.alias = "vulpe";
+            }
+            {
+              targets = [ "fenris:9633" ];
+              labels.alias = "fenris";
             }
           ];
         }

@@ -6,6 +6,24 @@
   ];
   services = {
     anubis = {
+      defaultOptions = {
+        policy = {
+          extraBots = [
+            {
+              name = "step-scraper";
+              path_regex = "^/build/[0-9]+/step/[0-9]+";
+              action = "CHALLENGE";
+              challenge = {
+                difficulty = 9;
+                algorithm = "slow";
+              };
+            }
+          ];
+        };
+        settings = {
+          DIFFICULTY = 10;
+        };
+      };
       instances = {
         hydra = {
           settings = {
@@ -156,6 +174,7 @@
               proxyPass = "http://nas";
               proxyWebsockets = true;
               extraConfig = ''
+                proxy_read_timeout 120;
                 proxy_set_header Host $host;
               '';
             };
@@ -185,6 +204,16 @@
         "grocy.earthtools.ca" = nasProxy // {
           extraConfig = ''
             access_log /var/log/nginx/grocy.earthtools.ca/access.log;
+          '';
+        };
+        "amd.earthtools.ca" = {
+          enableACME = true;
+          forceSSL = true;
+          locations."/".proxyPass = "http://amd.localnet";
+          extraConfig = ''
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_set_header X-Real-Ip $proxy_add_x_forwarded_for;
           '';
         };
         "plex.earthtools.ca" = {
@@ -238,8 +267,8 @@
           };
         };
 
-        "nixcache.earthtools.ca" = mkProxy "http://192.168.2.61";
-        "reven.angeldsis.com" = mkProxy "http://192.168.2.61";
+        #"nixcache.earthtools.ca" = mkProxy "http://192.168.2.61";
+        # "reven.angeldsis.com" = mkProxy "http://192.168.2.61";
 
         "gallery.earthtools.ca" = mkProxy "http://10.0.0.61:82";
 
