@@ -24,7 +24,7 @@
     };
     nixpkgs-zoneminder.url = "github:cleverca22/nixpkgs/zoneminder";
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    proxmox-nixos.url = "github:cleverca22/proxmox-nixos/offline-migration";
+    proxmox-nixos.url = "github:SaumonNet/proxmox-nixos/";
     proxmox-nixos.inputs.utils.follows = "utils";
     rpi-nixos.url = "github:cleverca22/rpi-nixos?rev=7dea0d95cfb31060b360833d5f60e0f5ebb4b84a";
     temp-daemon.inputs.nixpkgs.follows = "nixpkgs";
