@@ -17,7 +17,6 @@ in {
     ./direnv.nix
     ./exporter.nix
     ./gpg.nix
-    ./iohk-binary-cache.nix
     ./ntp_fix.nix
     ./steam.nix
     ./wireshark-no-root.nix

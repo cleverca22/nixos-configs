@@ -31,7 +31,6 @@ in {
     ./snmpd.nix
     #./earthtools.ca.nix
     ./core.nix
-    ./iohk-binary-cache.nix
     #./ntp_fix.nix
     ./nixops-managed.nix
     (iohk-ops +"/modules/monitoring-exporters.nix")

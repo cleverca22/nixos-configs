@@ -23,7 +23,6 @@ in {
     ./clevers_machines.nix
     ./exporter.nix
     ./home-assistant.nix
-    ./iohk-binary-cache.nix
     ./media-center.nix
     ./nas-hydra.nix
     ./nas-proxmox.nix
