@@ -171,11 +171,9 @@ in {
       substituters = [
         #"http://nas.localnet:8081"
         "https://cache.nixos.org"
-        "https://runner.blockfrost.io/bin-cache"
         "https://hydra.angeldsis.com"
       ];
       trusted-public-keys = [
-        "runner1:W6f2fUzWauzS9ruoN0WHFGtPJnqngUbqgD5oqCMsoJg=" # runner.blockfrost.io
         "hydra.angeldsis.com-1:7s6tP5et6L8Y6sX7XGIwzX5bnLp00MtUQ/1C9t1IBGE="
       ];
     };
